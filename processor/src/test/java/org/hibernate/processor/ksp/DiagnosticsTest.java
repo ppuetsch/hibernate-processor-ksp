@@ -54,8 +54,8 @@ class DiagnosticsTest {
 						import org.hibernate.annotations.processing.HQL
 
 						interface Queries {
-						    @HQL("from Book where pages > :minimum")
-						    fun longerThan(maximum: Int): List<Book>
+							@HQL("from Book where pages > :minimum")
+							fun longerThan(maximum: Int): List<Book>
 						}
 						""" )
 				.run( new HibernateSymbolProcessorProvider() );
@@ -74,8 +74,8 @@ class DiagnosticsTest {
 						import org.hibernate.annotations.processing.HQL
 
 						interface Queries {
-						    @HQL("from Book where pages > :minimum")
-						    fun longerThan(minimum: Int): List<Book>
+							@HQL("from Book where pages > :minimum")
+							fun longerThan(minimum: Int): List<Book>
 						}
 						""" )
 				.run( new HibernateSymbolProcessorProvider() );

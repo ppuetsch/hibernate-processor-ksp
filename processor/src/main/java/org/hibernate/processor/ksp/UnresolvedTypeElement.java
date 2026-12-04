@@ -15,7 +15,6 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.TypeParameterElement;
 import javax.lang.model.type.TypeMirror;
 import java.lang.annotation.Annotation;
-import java.lang.reflect.Array;
 import java.util.List;
 import java.util.Set;
 
@@ -97,9 +96,8 @@ final class UnresolvedTypeElement implements TypeElement {
 	}
 
 	@Override
-	@SuppressWarnings("unchecked")
 	public <A extends Annotation> A[] getAnnotationsByType(Class<A> annotationType) {
-		return (A[]) Array.newInstance( annotationType, 0 );
+		return NoAnnotations.emptyArrayOf( annotationType );
 	}
 
 	@Override

@@ -9,7 +9,6 @@ import jakarta.annotation.Nullable;
 
 import javax.lang.model.element.Element;
 import java.lang.annotation.Annotation;
-import java.lang.reflect.Array;
 
 /**
  * Base of the {@link Element}s backed by KSP.
@@ -36,8 +35,7 @@ abstract class AbstractKspElement implements Element {
 	}
 
 	@Override
-	@SuppressWarnings("unchecked")
 	public <A extends Annotation> A[] getAnnotationsByType(Class<A> annotationType) {
-		return (A[]) Array.newInstance( annotationType, 0 );
+		return NoAnnotations.emptyArrayOf( annotationType );
 	}
 }

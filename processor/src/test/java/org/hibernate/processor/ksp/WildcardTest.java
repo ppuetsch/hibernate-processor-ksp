@@ -36,13 +36,13 @@ class WildcardTest {
 
 			@Repository
 			interface Shelf {
-			    val session: StatelessSession
+				val session: StatelessSession
 
-			    @Insert
-			    fun addBooks(books: List<Book>)
+				@Insert
+				fun addBooks(books: List<Book>)
 
-			    @Insert
-			    fun addOpenBooks(books: List<OpenBook>)
+				@Insert
+				fun addOpenBooks(books: List<OpenBook>)
 			}
 			""";
 

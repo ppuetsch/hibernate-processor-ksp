@@ -32,18 +32,18 @@ class BasicEntityTest {
 						@Entity
 						@Table(name = "books")
 						class Book(
-						    @Id val isbn: String,
-						    @Column(length = 100) var title: String,
-						    var pages: Int,
-						    var price: Double?,
-						    @Enumerated(EnumType.STRING) var genre: Genre? = null,
-						    @ManyToOne var author: Author? = null,
+							@Id val isbn: String,
+							@Column(length = 100) var title: String,
+							var pages: Int,
+							var price: Double?,
+							@Enumerated(EnumType.STRING) var genre: Genre? = null,
+							@ManyToOne var author: Author? = null,
 						) {
-						    @OneToMany(mappedBy = "book") var chapters: MutableList<Chapter> = mutableListOf()
-						    @ElementCollection var tags: MutableSet<String> = mutableSetOf()
-						    @get:Transient val summary: String get() = title
-						    @Transient var cached: String? = null
-						    var available: Boolean = true
+							@OneToMany(mappedBy = "book") var chapters: MutableList<Chapter> = mutableListOf()
+							@ElementCollection var tags: MutableSet<String> = mutableSetOf()
+							@get:Transient val summary: String get() = title
+							@Transient var cached: String? = null
+							var available: Boolean = true
 						}
 
 						@Entity

@@ -7,7 +7,6 @@ package org.hibernate.processor.ksp;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.type.TypeMirror;
 import java.lang.annotation.Annotation;
-import java.lang.reflect.Array;
 import java.util.List;
 
 /**
@@ -29,9 +28,8 @@ abstract class AbstractKspType implements TypeMirror {
 	}
 
 	@Override
-	@SuppressWarnings("unchecked")
 	public <A extends Annotation> A[] getAnnotationsByType(Class<A> annotationType) {
-		return (A[]) Array.newInstance( annotationType, 0 );
+		return NoAnnotations.emptyArrayOf( annotationType );
 	}
 
 	@Override
